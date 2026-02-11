@@ -27,7 +27,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
 
         String token = SecurityUtils.extractToken(request);
-
+        System.out.println("token: " + token);
         if (token != null) {
             Authentication auth = SecurityUtils.toAuthentication(jwtService, token);
             SecurityContextHolder.getContext().setAuthentication(auth);

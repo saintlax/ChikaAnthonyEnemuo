@@ -17,11 +17,6 @@ public class SecurityAutoConfiguration {
     }
 
     @Bean
-    JwtAuthenticationFilter jwtAuthenticationFilter(JwtService jwtService) {
-        return new JwtAuthenticationFilter(jwtService);
-    }
-
-    @Bean
     SecurityLoggingFilter securityLoggingFilter() {
         return new SecurityLoggingFilter();
     }

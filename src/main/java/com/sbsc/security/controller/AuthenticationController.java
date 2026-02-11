@@ -3,32 +3,36 @@ package com.sbsc.security.controller;
 import com.sbsc.security.dto.LoginRequest;
 import com.sbsc.security.dto.TokenResponse;
 import com.sbsc.security.jwt.JwtService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sbsc.security.service.AppUserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api")
 public class AuthenticationController {
 
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final AppUserService userService;
+
 
     public AuthenticationController(
             AuthenticationManager authenticationManager,
-            JwtService jwtService
+            JwtService jwtService,
+            AppUserService userService
     ) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.userService = userService;
     }
 
-    @PostMapping("/login")
+    @PostMapping("/auth/login")
     public TokenResponse login(@RequestBody LoginRequest request) {
         Authentication authentication =
                 authenticationManager.authenticate(
@@ -43,6 +47,12 @@ public class AuthenticationController {
         String token = jwtService.generateToken(user);
 
         return new TokenResponse(token);
+    }
+
+    @GetMapping("/admin/users")
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<UserDetails> users() {
+        return userService.findAllUsers();
     }
 }
 
