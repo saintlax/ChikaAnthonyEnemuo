@@ -9,8 +9,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
+/**
+ * This class implements a Spring Security filter that authenticates requests using JWT (JSON Web Token) tokens.
+ * It extracts the token from the request headers and, if present, validates it using a provided JWT service.
+ * Upon successful validation, the filter sets the authentication context in Spring Security's SecurityContextHolder.
+ * This allows subsequent filters and controllers to access the authenticated user information.
+ */
+
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
