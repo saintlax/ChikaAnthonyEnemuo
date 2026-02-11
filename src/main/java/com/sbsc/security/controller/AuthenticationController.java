@@ -40,18 +40,20 @@ public class AuthenticationController {
         Authentication authentication =
                 authenticationManager.authenticate(
                         new UsernamePasswordAuthenticationToken(
-                                request.username(),
-                                request.password()
+                                request.getUsername(),
+                                request.getPassword()
                         )
                 );
 
         UserDetails user = (UserDetails) authentication.getPrincipal();
-
+        System.out.println(user);
         String token = jwtService.generateToken(user);
-
+        System.out.println(token);
         return new TokenResponse(token);
     }
-
+    /**
+     * i did a role based access control here
+     * **/
     @GetMapping("/admin/users")
     @PreAuthorize("hasRole('ADMIN')")
     public List<UserDetails> users() {
