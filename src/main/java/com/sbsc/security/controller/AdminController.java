@@ -1,6 +1,8 @@
 package com.sbsc.security.controller;
 
+import com.sbsc.security.service.AppUserService;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,20 +14,16 @@ import java.util.List;
 @RequestMapping("/api/admin")
 public class AdminController {
 
+    private final AppUserService userService;
+
+    public AdminController(AppUserService userService) {
+        this.userService = userService;
+    }
+
     @GetMapping("/users")
     @PreAuthorize("hasRole('ADMIN')")
     public List<UserDetails> users() {
 
-        return List.of(
-                User.withUsername("user")
-                        .password("******")
-                        .roles("USER")
-                        .build(),
-
-                User.withUsername("admin")
-                        .password("******")
-                        .roles("ADMIN")
-                        .build()
-        );
+        return userService.findAllUsers();
     }
 }
