@@ -10,6 +10,6 @@ public class PublicController {
 
     @GetMapping("/health")
     public String health() {
-        return "OK";
+        return "UP";
     }
 }
